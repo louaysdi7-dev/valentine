@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mimi, Be My Valentine ❤️</title>
+
+<style>
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f35459, #fad0c4);
+        margin: 0;
+    }
+
+    .box {
+        text-align: center;
+        background: white;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 320px;
+        height: 230px;
+        position: relative;
+    }
+
+    h1 {
+        color: #f01940;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        position: relative;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    #yes {
+        background-color: #f20933;
+        color: white;
+    }
+
+    #no {
+        background-color: #999;
+        color: white;
+    }
+
+    #no.movable {
+        position: absolute;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+    <h1>Mimi 💖</h1>
+    <p>NHBKK brcha , Will you be my Valentine? 💕</p>
+
+    <div class="buttons">
+        <button id="yes" onclick="sayYes()">EYY ❤️</button>
+        <button id="no" onclick="handleNo()">jarebb enzell trah 😡</button>
+    </div>
+</div>
+
+<script>
+    let noCanMove = false;
+    const noBtn = document.getElementById("no");
+    const box = document.getElementById("mainBox");
+
+    function handleNo() {
+        if (!noCanMove) {
+            box.innerHTML = `
+                <h1>WAAAAAAAA</h1>
+                <p>THBBB ntychkkkk</p>
+                <button onclick="goBack()">arjaaa khirlkk</button>
+            `;
+        }
+    }
+
+    function goBack() {
+        noCanMove = true;
+
+        box.innerHTML = `
+            <h1>Mimi 💖</h1>
+            <p>NHBKK brcha , Will you be my Valentine? 💕</p>
+            <div class="buttons">
+                <button id="yes" onclick="sayYes()">EYY </button>
+                <button id="no" class="movable">lee </button>
+            </div>
+        `;
+
+        const newNoBtn = document.getElementById("no");
+        newNoBtn.addEventListener("mouseover", moveNo);
+        newNoBtn.addEventListener("click", moveNo);
+        newNoBtn.addEventListener("touchstart", moveNo);
+    }
+
+    function moveNo(event) {
+    const noBtn = event.target;
+    const yesBtn = document.getElementById("yes");
+    const boxRect = box.getBoundingClientRect();
+    const yesRect = yesBtn.getBoundingClientRect();
+
+    let x, y, overlap;
+
+    do {
+        x = Math.random() * (boxRect.width - noBtn.offsetWidth);
+        y = Math.random() * (boxRect.height - noBtn.offsetHeight);
+
+        const noRect = {
+            left: boxRect.left + x,
+            right: boxRect.left + x + noBtn.offsetWidth,
+            top: boxRect.top + y,
+            bottom: boxRect.top + y + noBtn.offsetHeight
+        };
+
+        overlap = !(
+            noRect.right < yesRect.left ||
+            noRect.left > yesRect.right ||
+            noRect.bottom < yesRect.top ||
+            noRect.top > yesRect.bottom
+        );
+
+    } while (overlap);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+
+    function sayYes() {
+        document.body.innerHTML = `
+            <h1 style="color:white; font-size:45px; text-align:center;">
+                cutie kalett eyy 🎉🎉🎉<br>
+                sahitttt nhbkk brchaa 
+            </h1>
+        `;
+        document.body.style.background = "#ff4d6d";
+    }
+</script>
+
+</body>
+</html>
